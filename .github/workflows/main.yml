@@ -24,14 +24,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-            - name: Configurar Android
+      - name: Configurar Android
         uses: android-actions/setup-android@v3
-
-      - name: Instalar componentes Android
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-      
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -52,6 +51,8 @@ jobs:
         with:
           name: BolaSobreRodas-APK
           path: projeto/**/build/outputs/apk/debug/*.apk
+
+
 
 
 
